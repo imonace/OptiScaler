@@ -244,6 +244,11 @@ bool Config::Reload(std::filesystem::path iniPath)
             if (FGFlipMeterInterpolationCount.has_value() &&
                 (FGFlipMeterInterpolationCount.value() < 1 || FGFlipMeterInterpolationCount.value() > 5))
                 FGFlipMeterInterpolationCount.reset();
+            FGFlipMeterEarlyMaxInterpolationCount.set_from_config(readInt("FlipMeter", "EarlyMaxInterpolationCount"));
+            if (FGFlipMeterEarlyMaxInterpolationCount.has_value() &&
+                (FGFlipMeterEarlyMaxInterpolationCount.value() < 1 ||
+                 FGFlipMeterEarlyMaxInterpolationCount.value() > 5))
+                FGFlipMeterEarlyMaxInterpolationCount.reset();
         }
 
         {
@@ -1502,6 +1507,8 @@ bool Config::SaveIni()
     {
         ini.SetValue("FlipMeter", "InterpolationCount",
                      GetIntValue(Instance()->FGFlipMeterInterpolationCount.value_for_config()).c_str());
+        ini.SetValue("FlipMeter", "EarlyMaxInterpolationCount",
+                     GetIntValue(Instance()->FGFlipMeterEarlyMaxInterpolationCount.value_for_config()).c_str());
     }
 
     {

@@ -32,3 +32,12 @@ jobs:
           path: x64/Release/a/
           if-no-files-found: error
           retention-days: 30
+      - uses: actions/upload-artifact@v7.0.0
+        with:
+          name: OptiScaler-DLL-only-${{ github.sha }}
+          path: |
+            x64/Release/a/*.dll
+            x64/Release/a/BUILD-COMMIT.txt
+            x64/Release/a/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30

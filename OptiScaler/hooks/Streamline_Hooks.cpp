@@ -395,6 +395,15 @@ static int OutputMaxInterpolationCount()
 {
     auto& state = State::Instance();
 
+    // Some games cache their menu limits before creating a swapchain. Driver caps are not available yet;
+    // only advertise a higher early limit when the user has explicitly supplied a verified driver limit.
+    if (state.activeFgOutput == FGOutput::FlipMeter &&
+        (state.currentFG == nullptr || state.currentFG->SwapchainContext() == nullptr))
+    {
+        return std::clamp(Config::Instance()->FGFlipMeterEarlyMaxInterpolationCount.value_or_default(), 1,
+                          std::max(Nvngx_FG::getMaxFakeFramesCount(), 1));
+    }
+
     if (auto fg = state.CurrentFG(); fg != nullptr && fg->GetMaxInterpolationCount() > 1)
         return fg->GetMaxInterpolationCount();
 

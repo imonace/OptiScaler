@@ -764,6 +764,7 @@ class Config
 
     // Flip Meter
     CustomOptional<int> FGFlipMeterInterpolationCount { 1 };
+    CustomOptional<int> FGFlipMeterEarlyMaxInterpolationCount { 1 };
     // Reprojection
     CustomOptional<ReprojectionFill> ReprojectionFillMode { ReprojectionFill::Dithering };
     CustomOptional<float> ReprojectionDepthCutoff { 0.1f };
