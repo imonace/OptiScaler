@@ -433,7 +433,19 @@ static void FillDlssgInputState(sl::DLSSGState& state)
         state.numFramesActuallyPresented = 1;
 
     if (state.structVersion >= sl::kStructVersion2)
+    {
         state.numFramesToGenerateMax = OutputMaxInterpolationCount();
+
+        // Log capability changes, not every per-frame GetState call.
+        static thread_local uint32_t lastReportedMax = 0;
+        if (lastReportedMax != state.numFramesToGenerateMax)
+        {
+            LOG_INFO("DLSSG input capability: max generated frames {}, output {}, FG object {}",
+                     state.numFramesToGenerateMax, magic_enum::enum_name(State::Instance().activeFgOutput),
+                     fg != nullptr);
+            lastReportedMax = state.numFramesToGenerateMax;
+        }
+    }
 }
 
 static sl::Result dummy_slDLSSGGetState(const sl::ViewportHandle& viewport, sl::DLSSGState& state,

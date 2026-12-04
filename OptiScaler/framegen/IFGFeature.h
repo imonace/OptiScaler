@@ -184,7 +184,7 @@ class IFGFeature
     void GetInterpolationPos(UINT& left, UINT& top, int index = -1);
     void SetResourceReady(FG_ResourceType type, int index = -1);
     UINT GetInterpolatedFrameCount() const;
-    int GetMaxInterpolationCount() const;
+    virtual int GetMaxInterpolationCount() const;
     bool GetDMFGSupport() const;
 
     void ResetCounters();

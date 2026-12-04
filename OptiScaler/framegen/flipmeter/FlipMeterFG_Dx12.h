@@ -78,6 +78,8 @@ class FlipMeterFG_Dx12 : public virtual IFGFeature_Dx12
     const FlipMeterSwapChain* SwapChain() const { return _proxy; }
 
     // IFGFeature
+    // Streamline queries through IFGFeature, so report the live driver/provider limit here too.
+    int GetMaxInterpolationCount() const override final { return MaxInterpolationCount(); }
     const char* Name() override final { return "Flip Meter"; };
     feature_version Version() override final;
     HWND Hwnd() override final { return _hwnd; };
